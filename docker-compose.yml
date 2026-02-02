@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  # Service API Go
+  app:
+    build: .
+    container_name: go-rate-limiter
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    depends_on:
+      - redis-server
+    networks:
+      - limiter-network
+
+  # Service Redis
+  redis-server:
+    image: redis:alpine
+    container_name: redis-limiter
+    ports:
+      - "6379:6379"
+    networks:
+      - limiter-network
+
+networks:
+  limiter-network:
+    driver: bridge
